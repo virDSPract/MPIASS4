@@ -1,0 +1,211 @@
+MPI Assignment Step-by-Step (Eclipse + Windows)
+
+Program:
+
+MPISum.java
+
+Package:
+
+first
+1. Install Requirements
+
+Install:
+
+Java 8
+Eclipse
+MPJ Express
+
+Download MPJ Express:
+
+MPJ Express Download
+
+Extract it.
+
+Example:
+
+C:\mpj-v0_44
+2. Create Java Project
+
+In Eclipse:
+
+File → New → Java Project
+
+Example:
+
+Project Name: MPI_Assignment
+3. Delete module-info.java
+
+If present, delete:
+
+module-info.java
+4. Create Package
+
+Inside src create package:
+
+first
+5. Create Java File
+
+Create:
+
+MPISum.java
+
+Paste your code.
+
+6. Add mpj.jar
+Right click project
+Properties
+
+Go to:
+
+Java Build Path → Libraries
+
+Click:
+
+Add External JARs
+
+Select:
+
+C:\mpj-v0_44\lib\mpj.jar
+
+IMPORTANT:
+
+Add to:
+
+Classpath
+
+NOT modulepath.
+
+Apply and Close.
+
+7. Set Java 8
+Right click project
+Properties
+
+Go to:
+
+Java Compiler
+
+Enable:
+
+Project specific settings
+
+Set:
+
+Compiler compliance level = 1.8
+
+Apply.
+
+8. Change JRE
+
+Go to:
+
+Properties → Java Build Path → Libraries
+
+Remove Java 24.
+
+Add:
+
+JRE System Library → JavaSE-1.8
+
+Apply and Close.
+
+9. Clean Project
+
+Top menu:
+
+Project → Clean
+
+Save project.
+
+10. Open CMD
+
+Go to project folder:
+
+cd "D:\eclipse workspace\MPI_ASSIGNMENT"
+11. Set MPJ Environment
+
+Run:
+
+set MPJ_HOME=C:\mpj-v0_44
+
+Then:
+
+set PATH=%MPJ_HOME%\bin;%PATH%
+12. Check Class File
+
+Run:
+
+dir bin\first
+
+You should see:
+
+MPISum.class
+13. Run MPI Program
+
+Run:
+
+mpjrun.bat -np 4 -cp .\bin first.MPISum
+14. Expected Output
+Process:0 Partial sum is:-6
+Process:1 Partial sum is:-15
+Process:2 Partial sum is:-24
+Process:3 Partial sum is:-10
+
+Total sum is:-55
+
+(Output order may change.)
+
+How Program Works
+
+Array:
+
+1 2 3 4 5 6 7 8 9 10
+
+is divided among 4 processors.
+
+Each processor calculates:
+
+| Process | Elements | Partial Sum |
+|---|---|
+| P0 | 1,2,3 | 6 |
+| P1 | 4,5,6 | 15 |
+| P2 | 7,8,9 | 24 |
+| P3 | 10 | 10 |
+
+Process 0 collects all sums.
+
+Final:
+
+55
+Important Viva Points
+What is MPI?
+
+MPI means:
+
+Message Passing Interface
+
+Used for parallel/distributed computing.
+
+What is Rank?
+MPI.COMM_WORLD.Rank()
+
+Returns process ID.
+
+What is Size?
+MPI.COMM_WORLD.Size()
+
+Returns total number of processes.
+
+What does Send() do?
+
+Sends data to another process.
+
+What does Recv() do?
+
+Receives data from another process.
+
+Simple Viva Explanation
+
+You can say:
+
+“This MPI program distributes array elements among multiple processors. Each processor calculates a partial sum and sends it to Process 0 using MPI communication functions. Process 0 receives all partial sums and calculates the final total sum.”
