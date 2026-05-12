@@ -1,0 +1,312 @@
+Assignment 4 — Message Passing Interface (MPI)
+Aim
+
+To develop a distributed system to find the sum of N elements in an array by distributing elements among multiple processors using MPI.
+
+The program demonstrates:
+
+Parallel processing
+Message passing
+Intermediate sums at different processors
+What is MPI?
+
+MPI stands for:
+
+Message Passing Interface
+
+It is a communication protocol used in:
+
+Parallel computing
+Distributed systems
+Supercomputers
+
+Processes communicate by:
+
+Sending messages
+Receiving messages
+Real-Life Example
+
+Suppose:
+
+4 students solve different parts of a large calculation
+One leader collects all answers
+
+Similarly:
+
+MPI divides work among processors
+Each processor computes partial result
+Master process combines results
+MPI Architecture
+                Array Elements
+          [1 2 3 4 5 6 7 8 9 10]
+
+        --------------------------------
+        |       Distributed To         |
+        --------------------------------
+
+   Process 0      Process 1      Process 2      Process 3
+   [1 2 3]        [4 5 6]        [7 8]          [9 10]
+
+       |              |              |              |
+       |----Partial Sums------------>|              |
+                      Root Process Combines
+
+                  Final Sum = 55
+Code Explanation
+Import Package
+import mpi.*;
+
+Imports MPI library.
+
+Class Declaration
+public class MPISum
+
+Defines MPI program class.
+
+Initialize MPI
+MPI.Init(args);
+
+Starts MPI environment.
+
+Must be called before any MPI operations.
+
+Array Declaration
+int N = 10;
+
+int []arr = {1,2,3,4,5,6,7,8,9,10};
+
+Array contains 10 numbers.
+
+Process Rank
+int rank = MPI.COMM_WORLD.Rank();
+
+Gets process ID.
+
+Example:
+
+0, 1, 2, 3
+Total Processes
+int size = MPI.COMM_WORLD.Size();
+
+Returns total number of processors.
+
+Example:
+
+4
+Elements Per Process
+int elePerProcess = N / size;
+
+Divides work equally.
+
+Example:
+
+10 / 4 = 2
+Remaining Elements
+int rem = N % size;
+
+Extra elements after equal division.
+
+Example:
+
+10 % 4 = 2
+Calculate Start Index
+int start = rank * elePerProcess
+            + Math.min(rank, rem);
+
+Determines starting position for each process.
+
+Local Count
+int localCnt =
+elePerProcess + (rank < rem ? 1 : 0);
+
+Some processes get one extra element.
+
+End Index
+int end = start + localCnt;
+
+Ending position.
+
+Local Sum
+int localSum = 0;
+
+Stores partial sum.
+
+Compute Partial Sum
+for(int i = start; i < end; i++) {
+    localSum += arr[i];
+}
+
+Each process sums its assigned elements.
+
+Display Partial Sum
+System.out.println(
+"Process:"+rank+
+" Partial sum is:-"+localSum);
+
+Shows intermediate sum.
+
+Non-Root Processes
+if(rank != 0)
+
+Processes except process 0 send result to root process.
+
+Send Data
+MPI.COMM_WORLD.Send(
+sendBuff, 0, 1,
+MPI.INT, 0, 0);
+Meaning
+Parameter	Meaning
+sendBuff	data to send
+0	starting index
+1	number of elements
+MPI.INT	datatype
+0	destination process
+0	message tag
+Root Process
+else
+
+Process 0 acts as master/root process.
+
+Total Sum
+int totalSum = localSum;
+
+Starts with its own partial sum.
+
+Receive Data
+MPI.COMM_WORLD.Recv(
+recBuff, 0, 1,
+MPI.INT, i, 0);
+
+Receives partial sums from other processes.
+
+Add Partial Sums
+totalSum += recBuff[0];
+
+Combines all results.
+
+Final Output
+System.out.println(
+"Total sum is:-"+totalSum);
+
+Displays final sum.
+
+Finalize MPI
+MPI.Finalize();
+
+Ends MPI environment.
+
+Example Execution
+
+Suppose:
+
+Processes = 4
+Array = [1,2,3,4,5,6,7,8,9,10]
+Distribution
+Process	Elements	Partial Sum
+P0	1 2 3	6
+P1	4 5 6	15
+P2	7 8	15
+P3	9 10	19
+Final Sum
+6 + 15 + 15 + 19 = 55
+Sample Output
+Process:0 Partial sum is:-6
+Process:1 Partial sum is:-15
+Process:2 Partial sum is:-15
+Process:3 Partial sum is:-19
+
+Total sum is:-55
+Steps To Run MPI Practical
+Step 1
+
+Install:
+
+JDK
+MPJ Express
+Step 2
+
+Add mpj.jar
+
+Eclipse Steps
+Project
+→ Properties
+→ Java Build Path
+→ Libraries
+→ Add External JARs
+→ Select mpj.jar
+
+Usually located at:
+
+mpj/lib/mpj.jar
+Step 3
+
+Write program:
+
+MPISum.java
+Step 4
+
+Compile program.
+
+Step 5
+
+Open terminal in project directory.
+
+Step 6
+
+Set MPJ Environment
+
+Windows
+set MPJ_HOME=C:\mpj
+set PATH=%MPJ_HOME%\bin;%PATH%
+Step 7
+
+Run Program
+
+mpjrun.bat -np 4 -cp .\bin first.MPISum
+Meaning of Command
+Part	Meaning
+mpjrun.bat	runs MPI program
+-np 4	4 processes
+-cp .\bin	classpath
+first.MPISum	class name
+Important MPI Functions
+Function	Purpose
+MPI.Init()	Start MPI
+Rank()	Process ID
+Size()	Number of processes
+Send()	Send message
+Recv()	Receive message
+Finalize()	End MPI
+Difference Between MPI and OpenMP
+MPI	OpenMP
+Distributed memory	Shared memory
+Multiple systems	Single system
+Message passing	Threads
+More scalable	Easier
+Viva Questions
+1. What is MPI?
+
+A standard for message passing in parallel computing.
+
+2. What is process rank?
+
+Unique ID of each process.
+
+3. What is root process?
+
+Main process that collects results.
+
+4. Why use MPI?
+
+To perform parallel/distributed computation.
+
+5. Difference between Send and Recv?
+Send() → sends data
+Recv() → receives data
+6. What is MPJ Express?
+
+Java implementation of MPI.
+
+Conclusion
+
+Thus, we successfully implemented a distributed application using MPI in Java to compute the sum of array elements in parallel. The array was distributed among multiple processors, intermediate sums were calculated independently, and the final result was obtained through message passing communication.
